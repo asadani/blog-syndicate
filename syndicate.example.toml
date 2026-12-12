@@ -1,0 +1,32 @@
+# syndicate.toml: where your site lives and how copies are made.
+[site]
+url = "https://example.com"          # public base URL; canonical URLs are built from it
+dir = "."                            # local folder with the built site
+page = "{slug}/index.html"           # page path for a slug, relative to dir
+catalog = ""                         # optional JSON list of {slug, title, desc, tags, url}; else read from the page
+section_classes = ["section", "chapter"]  # blocks holding the article text; falls back to <article> or <main>
+guide_tags = ["tutorial", "interactive"]  # tagged pages become a short map of section links, not a full copy
+
+[output]
+dir = "syndication"                  # packages and schedule.csv; keep it out of a public repo if you prefer
+
+[schedule]
+timezone = "UTC"                     # IANA name, e.g. "Asia/Kolkata"
+slot_hours = 4
+
+[devto]
+key_file = "~/.config/devto/api-key" # or set DEVTO_API_KEY
+ai_disclosure_level = ""             # e.g. "some_ai"; left out of the payload when empty
+default_tags = ["programming"]       # up to four
+# First rule whose keywords appear in the slug, title, description or tags wins.
+# [[devto.tag_rules]]
+# keywords = ["security", "cve"]
+# tags = ["security", "programming"]
+
+[medium]
+topics = ["Technology", "Programming"]  # up to five, selected by hand in the editor
+ai_note = ""                         # disclosure line placed under the subtitle, if you use one
+
+[cover]
+enabled = true                       # needs Pillow
+brand = ""                           # footer text on the generated cover card
